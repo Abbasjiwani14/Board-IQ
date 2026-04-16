@@ -4,6 +4,8 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+BoardIQ is implemented as an Expo mobile artifact at `artifacts/mobile`. It is an AI exam strategist MVP for board exam students with CBSE Class 12 Physics seed data, topic probability analysis, diagnostic weakness mapping, ROI-based study prioritization, personalized 7/14/30 day plans, and weekly progress adaptation stored locally with AsyncStorage.
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces

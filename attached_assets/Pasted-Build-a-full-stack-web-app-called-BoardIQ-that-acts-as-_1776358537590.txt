@@ -1,0 +1,261 @@
+Build a full stack web app called “BoardIQ” that acts as an AI exam strategist for board exam students.
+
+Core idea:
+Students currently study all chapters equally, but board exams are highly pattern based. The app should analyze the last 10 years of board papers, identify high weightage chapters and recurring question patterns, run a student diagnostic test, and generate a personalized study plan that maximizes expected marks per hour studied.
+
+Main objective:
+Create a clean, student friendly platform where a Class 12 student can choose a board and subject, instantly see topic probability analysis from past years, take a diagnostic test, and receive a 30 day high ROI study plan.
+
+Tech stack:
+Use a modern full stack architecture that runs smoothly on Replit.
+Frontend: React with a clean dashboard UI
+Backend: Node.js with Express
+Database: Supabase or PostgreSQL
+Auth: Email login or simple guest mode
+Charts: Use a good charting library for topic weightage and progress visualization
+AI layer: Structure the code so AI generated plans and explanations can be plugged in easily
+Keep the code modular and production style
+
+Brand positioning:
+This should feel like a smart exam war room, not a boring edtech tool.
+Tone should feel sharp, high leverage, outcome driven, and student empowering.
+
+Main user flow:
+1. Landing page
+2. Student selects board, class, subject, and exam
+3. App shows past 10 year topic analysis
+4. Student takes a 30 minute diagnostic test
+5. App evaluates strengths and weaknesses topic wise
+6. App generates a personalized 30 day study strategy
+7. App tracks progress weekly and adapts plan based on mock scores
+
+Key product features:
+
+1. Landing page
+Create a beautiful homepage with:
+Headline: “Stop studying everything equally”
+Subheadline: “Find the chapters most likely to appear. Study what gives you the highest marks per hour.”
+CTA buttons:
+“Analyze My Subject”
+“Take Diagnostic Test”
+
+Include sections for:
+Problem statement
+How it works
+Why this matters
+Expected score improvement
+Demo preview
+
+2. Exam and subject selection
+Allow the student to select:
+Board: CBSE initially
+Class: 12
+Subject: Physics, Chemistry, Maths, Biology
+Later make it expandable for more boards and subjects
+
+3. Topic pattern analysis dashboard
+For a selected subject, show:
+List of chapters/topics
+Frequency of appearance in last 10 years
+Average marks contribution
+Question type trends
+Difficulty trend
+Weightage score
+Priority label such as High, Medium, Low
+
+Example:
+Optics
+Appeared in 9 out of 10 years
+Average 14 marks
+Frequently asked in numericals and theory
+Priority: Very High
+
+Display this using:
+Charts
+Tables
+Cards
+Heatmaps if possible
+
+4. Diagnostic test engine
+Build a diagnostic test module where:
+Student gets a timed 30 minute test
+Questions are mapped to topics
+Questions have difficulty tags
+Student submits answers
+System calculates accuracy per topic
+System creates weakness score per topic
+
+Diagnostic result should show:
+Strong topics
+Weak topics
+Careless mistake areas
+High probability weak zones
+Confidence score
+
+5. ROI scoring engine
+This is the key differentiator.
+
+Build a scoring model that ranks what the student should study first based on:
+Exam probability of topic
+Average marks carried by topic
+Student weakness in topic
+Topic difficulty
+Estimated time required to improve
+Potential marks gain
+
+Create a formula that outputs:
+Expected marks gained per hour studied
+
+This should not just add values. It should intelligently combine them.
+For example:
+A topic with high exam frequency and high weakness should score much higher than a low frequency weak topic.
+A topic that is high weightage but already strong for the student should not be top priority.
+A topic that takes too much time for too little gain should be deprioritized.
+
+Example output:
+Optics: 5 study hours = expected +10 marks
+Semiconductors: 3 study hours = expected +4 marks
+Communication Systems: 2 study hours = expected +1.5 marks
+
+Create this as a reusable backend module.
+
+6. Personalized study planner
+Generate a study plan for:
+7 days
+14 days
+30 days
+
+The plan should include:
+What topic to study each day
+How much time to spend
+Why it is prioritized
+Recommended practice type
+Revision slots
+Mock test days
+Recovery buffer days
+
+Every study recommendation should be justified using plain language like:
+“You are weak in Optics and it appears almost every year with high marks weightage, so this is your highest return topic.”
+
+7. Weekly adaptation engine
+Allow the student to input:
+Mock test scores
+Topic wise performance
+Time actually studied
+
+Then update the study plan dynamically.
+
+The dashboard should say things like:
+“Your Electrostatics accuracy improved from 42% to 71%. Its priority has dropped.”
+“You are still losing easy marks in Ray Optics. Keep it in the top 3 for this week.”
+
+8. Student dashboard
+Create a dashboard with:
+Overall exam readiness score
+Projected marks range
+Topic wise readiness bars
+Today’s study targets
+Upcoming mocks
+Progress over time
+Top ROI chapters
+Weakest high weightage topics
+
+9. Demo friendly wow feature
+This is critical.
+Make a live demo section where someone can select:
+CBSE > Class 12 > Physics
+and instantly see:
+Top 5 chapters by probability
+Marks concentration
+Recurring patterns from last 10 years
+A quick AI generated recommendation
+
+This should be visually impressive since the audience themselves are target users.
+
+10. Admin or data layer
+Create a way to store and manage:
+Past year papers
+Topic tagged questions
+Topic frequency by year
+Mark distribution
+Question type metadata
+
+Use seed data for now.
+Create sample data for CBSE Class 12 Physics with at least:
+10 years of mock paper pattern entries
+15 to 20 topics
+Topic wise frequency
+Average marks
+Question type trends
+
+Important:
+Even if real board papers are not fully integrated yet, structure the data model so it is easy to replace mock data with real historical data later.
+
+Database schema suggestion:
+Users
+Exams
+Subjects
+Topics
+PastPaperStats
+DiagnosticTests
+DiagnosticResponses
+StudyPlans
+WeeklyProgress
+
+UI expectations:
+Make it feel premium, modern, and student first.
+Use cards, analytics, progress bars, and visual hierarchy.
+Avoid clutter.
+Use a dark on light or sleek modern dashboard style.
+It should look like a serious performance tool, not a school portal.
+
+Important product logic:
+The app is not just a syllabus planner.
+It is an optimization engine for marks.
+Every major screen should reinforce this idea:
+maximize marks per hour
+high probability topics first
+personalized weakness based prioritization
+clear return on effort
+
+Pages to build:
+Homepage
+Exam Selection Page
+Subject Analysis Dashboard
+Diagnostic Test Page
+Diagnostic Results Page
+Personalized Study Plan Page
+Student Progress Dashboard
+
+Use sample content such as:
+“Top 5 chapters contribute 60% of the marks”
+“Optics appeared in 9 of the last 10 years”
+“Studying this topic now gives you the highest expected score gain”
+
+Code requirements:
+Write clean reusable components
+Keep backend routes organized
+Use realistic sample data
+Include comments where useful
+Make the project easy to extend
+Ensure it works properly inside Replit
+
+Bonus features if possible:
+AI chatbot study coach
+Topic wise flashcards
+Previous year question recommendations per weak area
+Motivation tracker
+Parent report view
+Study streak system
+Projected score simulator
+
+Final output:
+Deliver a working MVP that feels demo ready, visually strong, and logically compelling.
+Prioritize:
+1. Topic pattern analysis
+2. Diagnostic based weakness mapping
+3. ROI based study prioritization
+4. Personalized plan generation
+5. Strong dashboard and live demo experience
+
+Name the product BoardIQ unless a better name emerges during development.
